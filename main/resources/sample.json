@@ -1,0 +1,66 @@
+import org.json.JSONObject;
+
+package com.example.dxesk.controller;
+import java.util.ArrayList;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.example.dxesk.model.Book;
+import com.example.dxesk.service.dxeskservice;
+import com.example.dxesk.service.dxeskservice1;
+
+@RestController
+public class dxeskController {
+  
+    @Autowired
+    dxeskservice1 dxserv1;
+
+    @PostMapping("/")
+    public void add(String id, String author, String title, String genre, double price, String publish_date, String description) {
+        dxserv1.addBook();
+    }
+
+    @GetMapping("/findall")
+    public ArrayList<Book> getAllBooks() {
+        return dxserv1.findAllBooks();
+    }
+
+    @GetMapping("/findbyid/{id}")
+    public Book getBookUsingId(@PathVariable long id) {
+        return dxserv1.findBookByID(id);
+    }
+
+    @DeleteMapping("/delete")
+    public void delete() {
+        dxserv1.deleteAllBooks();
+    }
+
+    "test": "json hello"
+        
+}
+
+
+
+/*catalog": {
+    "book": [
+      {
+        "id": "bk101",
+        "author": "Gambardella, Matthew",
+        "title": "XML Developer's Guide",
+        "genre": "Computer",
+        "price": 44.95,
+        "publish_date": "2026-10-01",
+        "description": "An in-depth look at creating applications with XML."
+      },
+      {
+        "id": "bk102",
+        "author": "Ralls, Kim",
+        "title": "Midnight Rain",
+        "genre": "Fantasy",
+        "price": 5.95,
+        "publish_date": "2026-12-15",
+        "description": "A former architect battles corporate zombies."
+        */
